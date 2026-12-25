@@ -63,7 +63,7 @@ async function get(r){
  if(r.raw)return r.raw
  check(/^data\/kr\/generated\/routes\/kr-[a-z0-9-]+\.json$/.test(r.src),'지원되지 않는 경로')
  const local=['kr-bus-chuncheon-250000100','kr-bus-seoul-100000024','kr-rail-urban-8247017'].includes(r.id)
- const res=await fetch(local?'./'+r.id+'.json':'https://raw.githubusercontent.com/s3h0726/SUBTYPE/'+version.sha+'/'+r.src)
+ const res=await fetch(local?'./'+r.id+'.json?ref='+version.sha:'https://raw.githubusercontent.com/s3h0726/SUBTYPE/'+version.sha+'/'+r.src)
  check(res.ok,'노선 조회 실패 '+res.status)
  const x=unpack(await res.json());check(r.id===x.id,'노선 ID 불일치');return x
 }

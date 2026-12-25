@@ -1,0 +1,61 @@
+name: Build, verify and publish Route Builder
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: s3h0726/SUBTYPE
+          ref: main
+          path: game
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/kr/generated/index.json
+            /data/kr/generated/routes/kr-bus-chuncheon-250000100.json
+            /data/kr/generated/routes/kr-bus-seoul-100000024.json
+            /data/kr/generated/routes/kr-rail-urban-8247017.json
+            /data/kr/canonical/*-batch.json
+            /data/kr/publication-policy.json
+            /data/editor-overrides.json
+            /reports/kr-rebuild/catalog-validation.json
+            /js/korea-index-data.js
+            /js/chuncheon-game-index.js
+            /js/country-catalog-summary.js
+            /js/feature-flags.js
+            /tools/lib/kr-*.cjs
+            /tools/build-kr-canonical.cjs
+            /index.html
+            /LICENSE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund esbuild@0.25.12 fflate@0.8.2 papaparse@5.5.3 playwright-core@1.56.1 lucide@0.468.0
+      - run: node build.mjs
+      - name: Test in Chrome
+        run: |
+          python3 -m http.server 8267 --bind 127.0.0.1 --directory dist &
+          node test.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deploy

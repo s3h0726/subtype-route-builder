@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; worker-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>SUBTYPE Route Builder</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#006f58"/><path d="M12 29V18Q12 12 18 12H28M28 11V22Q28 28 22 28H12" stroke="white" stroke-width="3.5"/><circle cx="12" cy="28" r="4" fill="#b9f981"/><circle cx="28" cy="12" r="4" fill="#b9f981"/></svg><b>SUBTYPE</b><span>Route Builder</span></div>
+<nav><button id="browse" class="active"><i data-lucide="route"></i>노선 탐색</button><button id="work"><i data-lucide="layers"></i>작업 목록 <em id="count">0</em></button></nav>
+<div class="end"><button id="guide"><i data-lucide="circle-help"></i>사용법</button><a id="source" target="_blank" rel="noopener"><i data-lucide="github"></i><span id="version">main</span></a></div></header>
+<main><div class="intro"><div><h1 id="title">노선 탐색</h1><p id="caption">SUBTYPE의 대한민국 노선 목록을 불러오고 있습니다.</p></div>
+<div class="actions"><button id="templates"><i data-lucide="download"></i>양식</button><button id="upload"><i data-lucide="upload"></i>파일 가져오기</button><button id="add" class="solid"><i data-lucide="plus"></i>신규 노선</button></div></div>
+<div id="alert" hidden></div>
+<div class="workspace">
+<aside><div class="filters"><label class="search"><i data-lucide="search"></i><input id="q" type="search" placeholder="노선명, 번호, 운영사 검색" aria-label="노선 검색"></label><div class="pair"><select id="region" aria-label="지역"><option value="">전체 지역</option></select><select id="mode" aria-label="교통수단"><option value="">전체 교통수단</option><option value="bus">버스</option><option value="rail">철도</option><option value="water">수상</option></select></div></div>
+<div class="totals"><label><input id="all" type="checkbox"> <strong id="total">목록 준비 중</strong></label><button id="reset">초기화</button></div><div id="list"></div>
+<div class="shelf"><span id="selected">0개 선택</span><button id="export" disabled><i data-lucide="package"></i>역추출 ZIP</button></div></aside>
+<section id="detail"><div class="empty">노선을 불러오는 중입니다.</div></section>
+</div><footer>SUBTYPE Route Builder <span>입력 파일은 이 브라우저에서만 처리합니다.</span><a href="LICENSE.txt" target="_blank">SUBTYPE MIT License</a></footer></main>
+<input type="file" multiple id="file" hidden accept=".csv,.json,.xml">
+<dialog id="popup"><div class="pophead"><h2 id="popTitle"></h2><button id="close" aria-label="닫기"><i data-lucide="x"></i></button></div><div id="body"></div><div id="bottom"></div></dialog>
+<div role="status" id="toast" hidden></div><script type="module" src="app.js"></script></body></html>
